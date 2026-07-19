@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f4f8;
+      padding: 40px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    h1 { margin-bottom: 20px; color: #1a202c; }
+    .scoreboard {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .scoreboard span { color: #5a67d8; }
+    .choices button {
+      padding: 12px 24px;
+      margin: 6px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      background: #5a67d8;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .choices button:hover { background: #4c51bf; }
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      min-height: 60px;
+    }
+    .reset-btn {
+      margin-top: 20px;
+      padding: 10px 24px;
+      background: #e53e3e;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #c53030; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✊📄✂️ Rock Paper Scissors</h1>
+
+    <div class="scoreboard">
+      <div>You: <span id="playerScore">0</span></div>
+      <div>Computer: <span id="computerScore">0</span></div>
+      <div>Ties: <span id="tieScore">0</span></div>
+    </div>
+
+    <div class="choices">
+      <button data-move="rock">✊ Rock</button>
+      <button data-move="paper">📄 Paper</button>
+      <button data-move="scissors">✂️ Scissors</button>
+    </div>
+
+    <div id="result" class="result">Click a button to start!</div>
+
+    <button class="reset-btn" id="resetBtn">🔄 Reset Scores</button>
+  </div>
+
+  <script>
+    // Game state
+    let playerScore = 0;
+    let computerScore = 0;
+    let tieScore = 0;
+
+    const playerScoreEl = document.getElementById('playerScore');
+    const computerScoreEl = document.getElementById('computerScore');
+    const tieScoreEl = document.getElementById('tieScore');
+    const resultEl = document.getElementById('result');
+
+    // Computer choice
+    function getComputerMove() {
+      const moves = ['rock', 'paper', 'scissors'];
+      return moves[Math.floor(Math.random() * 3)];
+    }
+
+    // Play a round
+    function playRound(playerMove) {
+      const computerMove = getComputerMove();
+      let result = '';
+
+      if (playerMove === computerMove) {
+        result = `It's a tie! Both chose ${playerMove}.`;
+        tieScore++;
+      } else if (
+        (playerMove === 'rock' && computerMove === 'scissors') ||
+        (playerMove === 'paper' && computerMove === 'rock') ||
+        (playerMove === 'scissors' && computerMove === 'paper')
+      ) {
+        result = `You win! ${playerMove} beats ${computerMove}. 🎉`;
+        playerScore++;
+      } else {
+        result = `You lose! ${computerMove} beats ${playerMove}. 😢`;
+        computerScore++;
+      }
+
+      // Update display
+      playerScoreEl.textContent = playerScore;
+      computerScoreEl.textContent = computerScore;
+      tieScoreEl.textContent = tieScore;
+      resultEl.textContent = result;
+    }
+
+    // Reset scores
+    function resetScores() {
+      playerScore = 0;
+      computerScore = 0;
+      tieScore = 0;
+      playerScoreEl.textContent = 0;
+      computerScoreEl.textContent = 0;
+      tieScoreEl.textContent = 0;
+      resultEl.textContent = 'Scores reset! Play again.';
+    }
+
+    // Event listeners
+    document.querySelectorAll('.choices button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playRound(btn.dataset.move);
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', resetScores);
+  </script>
+</body>
+</html>
